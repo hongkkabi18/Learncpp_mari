@@ -1,0 +1,1 @@
+void value; // won't work, variables can't be defined with incomplete type voide

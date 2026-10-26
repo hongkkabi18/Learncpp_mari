@@ -1,0 +1,13 @@
+#ignore all
+*
+#unignore all with extensions
+!*.*
+
+#unignore all dirs
+!*/
+
+#personal
+.vscode/
+.DS_Store
+*.exe
+*.out
