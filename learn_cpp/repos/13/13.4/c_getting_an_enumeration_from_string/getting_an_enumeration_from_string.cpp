@@ -11,7 +11,7 @@ enum Pet
     whale,  // 3
 };
 
-const expr std::string_view getPetName(Pet pet)
+constexpr std::string_view getPetName(Pet pet)
 {
     switch (pet)
     {
