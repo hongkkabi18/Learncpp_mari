@@ -11,7 +11,7 @@ int main()
 
     Color color { Color::blue };
  
-    std::cout << color << '\n'; // won't work, because there's no implicit conversion to int
+    //std::cout << color << '\n'; // won't work, because there's no implicit conversion to int
     
     std::cout << static_cast<int>(color) << '\n';   // explicit conversion to int, will print 1
 

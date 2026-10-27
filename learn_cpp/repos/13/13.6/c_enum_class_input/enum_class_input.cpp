@@ -1,4 +1,5 @@
 #include <iostream>
+#include <typeinfo>
 
 int main()
 {
@@ -8,7 +9,7 @@ int main()
         dog,    // assigned 1
         pig,    // assigned 2
         whale,  // assigned 3
-    };
+    }; 
 
     std::cout << "Enter a pet (0=cat, 1=dog, 2=pig, 3=whale): ";
 
@@ -16,6 +17,8 @@ int main()
     std::cin >> input; // input an integer
 
     Pet pet{ static_cast<Pet>(input) }; // static_cast our integer to a Pet
-
+    std::cout << static_cast<int>(pet) << '\n';
+    std::cout << typeid(pet).name() << '\n';
+    
     return 0;
 }
