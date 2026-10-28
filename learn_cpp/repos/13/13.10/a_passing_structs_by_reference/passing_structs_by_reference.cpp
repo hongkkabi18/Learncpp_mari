@@ -9,9 +9,9 @@ struct Employee
 
 void printEmployee(const Employee& employee_p) // note pass by reference here
 {
-    std::cout << "Id:   " << employee_p.id << '\n';
-    std::cout << "Id:   " << employee_p.age << '\n';
-    std::cout << "Id:   " << employee_p.wage << '\n';
+    std::cout << "ID:   " << employee_p.id << '\n';
+    std::cout << "Age:   " << employee_p.age << '\n';
+    std::cout << "Wage:   " << employee_p.wage << '\n';
 }
 
 int main()
