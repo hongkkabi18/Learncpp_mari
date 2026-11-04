@@ -8,7 +8,7 @@ private:
 
 public:
     void setName(std::string name) { m_name = name; }
-    const std::string& getName() const { return = m_name; } // getter returns by const reference
+    const std::string& getName() const { return m_name; } // getter returns by const reference
 };
 
 int main()
