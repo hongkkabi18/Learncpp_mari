@@ -15,4 +15,16 @@ public:
     {
         std::cout << "Employee" << m_name << " created\n";
     }
+
+    Employee(std::string_view name, int id, bool isManager) // They can optionally be a manager
+        : m_name { name }, m_id { id }, m_isManager { isManager }
+    {
+        std::cout << "Employee " << m_name << " created\n";
+    }
+};
+
+int main()
+{
+    Employee e1 { "James", 7 };
+    Employee e2 { "Dave" , 42, true};
 }
