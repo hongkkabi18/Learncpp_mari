@@ -11,13 +11,13 @@ public:
         : m_x { x }, m_y { y }
     {}
 
-    int x() const { return m_x };
-    int y() const { return m_y };
+    int x() const { return m_x; }
+    int y() const { return m_y; }
 };
 
 void print(IntPair p)
 {
-    std::cout << "(" << p.m_x << << ", " << p.m_y << ")\n";
+    std::cout << "(" << p.x() << ", " << p.y() << ")\n";
 }
 
 // Case 1: Create named variable and return
@@ -27,8 +27,23 @@ IntPair ret1()
     return p; // returns temporary object (initialized using p)
 }
 
+// Case 2: Created temporary IntPair and return
+IntPair ret2()
+{
+    return IntPair { 5, 6 }; // retunrs temporary object (initialized using another temporary object)
+}
+
+// Case 3: implicitly convert { 7, 8 } to IntPair and return
+IntPair ret3()
+{
+    return { 7, 8 }; // returns temporary object (initialized using another temporary object)
+}
+
 int main()
 {
-
+    print(ret1());
+    print(ret2());
+    print(ret3());
+    
     return 0;
 }   
