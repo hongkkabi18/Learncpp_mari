@@ -11,13 +11,13 @@ public:
         : m_x { x }, m_y { y }
     {}
 
-    int x() const { return m_x };
-    int y() const { return m_y };
+    int x() const { return m_x; }
+    int y() const { return m_y; }
 };
 
 void print(IntPair p)
 {
-    std::cout << "(" << p.m_x << << ", " << p.m_y << ")\n";
+    std::cout << "(" << p.x() <<", " << p.y() << ")\n";
 }
 
 int main()
