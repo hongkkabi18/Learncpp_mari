@@ -8,23 +8,26 @@ protect: --> ?
  -------------------------------------------------------------------------------------
 
  
-    member variable
+   member variable
     
-    member function
+   member function
+
+   access fucntion : setter, getter(return const reference&)
+
+   
+   const member function 
+   [type] [function-name] [const]    
     
-    const member function 
-    [type] [function-name] [const]    
+   constexpr member function : evaluated at either compile-time or runtime
+   [constexpr] [type] [function-name] [const]
     
-    constexpr member function : evaluated at either compile-time or runtime
-    [constexpr] [type] [function-name] [const]
-    
-    constexpr aggregates
+   constexpr aggregates
 
 
  -------------------------------------------------------------------------------------
-    implicit conversion
-    explicit conversion
-    copy construct
+   implicit conversion
+   explicit conversion
+   copy construct
 
 */
 
