@@ -1,0 +1,8 @@
+/*
+inline
+static
+
+const
+constexpr
+
+*/
