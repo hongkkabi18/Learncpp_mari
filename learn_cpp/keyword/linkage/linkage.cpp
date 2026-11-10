@@ -1,8 +1,7 @@
 /*
 inline
 static
-
 const
 constexpr
-
+consteval
 */
