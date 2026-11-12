@@ -4,7 +4,7 @@
 // class template 
 template <typename T> // type template parameter declare
 class Pair
-{                     // type template parameter definition start
+{ // class template - type template parameter definition start
 private:
     T m_first {};
     T m_second {};
@@ -12,14 +12,14 @@ private:
 public:
     // When we define a member function inside the class definition,
     // the template parameter declaration belonging to the class applies
-    Pair(const t& first, const t& second)
+    Pair(const T& first, const T& second)                                   // -> injected class name:Pair 
         : m_first { first }
         , m_second { second }
     {
     }
 
     bool isEqual(const Pair<T>& pair);
-};                     // type template parameter definition end
+}; // class template - type template parameter definition end
 
 // When we define a member function outside the class definition,
 // we need to resupply a template parameter declaration
@@ -31,10 +31,10 @@ bool Pair<T>::isEqual(const Pair<T>& pair)
 
 int main()
 {
-    //Pair p1 { 5, 6 }; // uses CTAD to infer type Pair<int>
-    // * in example Alex use this but, CTAD doesn't work here .. idk !!?!!
+    Pair p1 { 5, 6 }; // uses CTAD to infer type Pair<int>
     
-    Pair<int> p1 { 5, 6 };
+    // * in example Alex use this but, CTAD doesn't work here .. idk !!?!!
+    // ** I cooked !!!!
 
     return 0;
 }
