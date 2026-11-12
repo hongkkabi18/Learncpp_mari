@@ -1,3 +1,4 @@
+/* simple_class_date */
 #include <iostream>
 
 class Date

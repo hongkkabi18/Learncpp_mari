@@ -5,7 +5,7 @@
 class Fruit 
 {
 public:
-    // FruitType has been moved inside the class, under the public access specifier
+        // FruitType has been moved inside the class, under the public access specifier
         // We've also renamed it Type and made it an enum rather than an enum class
     enum Type
     {

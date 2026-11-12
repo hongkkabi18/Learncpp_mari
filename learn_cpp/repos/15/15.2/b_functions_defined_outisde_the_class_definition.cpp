@@ -1,3 +1,4 @@
+// class_date_implementation_outside
 #include <iostream>
 
 class Date
