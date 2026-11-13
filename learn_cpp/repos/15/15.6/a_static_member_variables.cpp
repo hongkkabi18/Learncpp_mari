@@ -2,7 +2,7 @@
 
 struct Something
 {
-    static int s_value; // decalre s_value as static (initializer moved below)
+    static int s_value; // declare s_value as static (initializer moved below)
 };
 
 int Something::s_value { 1 }; // define and initialize s_value to 1 
