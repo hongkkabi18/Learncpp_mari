@@ -35,6 +35,9 @@ optimize with many tools at our disposal here: pass by reference or address, eli
 we can't optimize copies 1 and 3 at all.
 we can affect is copies 2 and 4.
 
+2
+
+
 4   elided -> Posssibly. 
     
     out parameter -> Yes. Instead of constructing v3 as a local variable, we can construct
