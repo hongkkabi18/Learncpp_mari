@@ -11,7 +11,7 @@ If the value is not in the array, return an appropriate value.
 If the value was found, print the value and index.
 If the value was not found, print the value and that it was not found.
 
-std cin 1~9 yes --> pass a (erase one after whole thing)
+std cin 1~9 yes --> pass a (erase after first char)
             no  --> do it again (erase char inside cin)
 
 print array
@@ -28,7 +28,7 @@ std::size_t findValueInArray(std::vector<T>& arr, int input)
 
     return an appropriate value...?
 
-void printValueAndIndex(std::size_t)
+void printValueAndIndex(std::size_t index)
 {
     if valid
         print the value and index
