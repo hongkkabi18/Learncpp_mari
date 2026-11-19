@@ -1,64 +1,97 @@
-/*
-Ask the user for a value between 1 and 9. If the user does not enter a value between 1 and 9, 
-repeatedly ask for an integer value until they do. 
-If the user enters a number followed by extraneous input, ignore the extraneous input.
-
-Print the array.
-
-Write a function template to search the array for the value that the user entered. 
-If the value is in the array, return the index of that element. 
-If the value is not in the array, return an appropriate value.
-If the value was found, print the value and index.
-If the value was not found, print the value and that it was not found.
-
-std cin 1~9 yes --> pass a (erase after first char)
-            no  --> do it again (erase char inside cin)
-
-print array
-
-template <typename T>
-std::size_t findValueInArray(std::vector<T>& arr, int input)
-    for (std::size_t { index }; index < arr.size(); ++index)
-    {
-        if arr[index] == input
-        {
-            return index of that element, and exit function.
-        }
-    }
-
-    return an appropriate value...?
-
-void printValueAndIndex(std::size_t index)
-{
-    if valid
-        print the value and index
-    else
-        print the value and that it was not found
-
-}
-*/
-
-
-
-
 #include <iostream>
+#include <limits>
 #include <vector>
 
+void ignoreLine()
+{
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+
+// returns true if extraction failed false otherwise
+bool clearFailedExtraction()
+{
+    // Check for failed extraction
+    if (!std::cin) // If the previous extraction failed
+    {
+        if (std::cin.eof()) // If the stream was closed
+        {
+            std::exit(0); // Shut down the program now
+        }
+
+        // Let's handle the failure
+        std::cin.clear(); // Put us back in 'normal' operation mode
+        ignoreLine();     // And remove the bad input
+
+        return true;
+    }
+
+    return false;
+}
+
+int chooseNumber()
+{
+    // while 1 ~ 9
+    while(true)
+    {
+        std::cout << "Enter a number between 1 and 9: ";
+
+        int input {};
+        std::cin >> input;
+
+        if (clearFailedExtraction() || input < 1 || input > 9)
+        {
+            continue;
+        }
+        
+        ignoreLine();
+        return input;
+    }
+}
+
 template <typename T>
-void printArray(const std::vector<T>& arr)
+void print(const std::vector<T>& arr)
+{
+    for(std::size_t index {}; index < arr.size(); ++index )
+    {
+        std::cout << arr[index] << ' ';
+    }
+
+    std::cout << '\n';
+}
+
+template <typename T>
+int findValueInArray(std::vector<T>& arr, int input)
 {
     for (std::size_t index { 0 }; index < arr.size(); ++index)
-        std::cout << arr[index] << ' ';
+    {
+        if (arr[index] == input)
+        {
+            return static_cast<int>(index);
+        }
+    }
+    return -57754; // error number
+}
 
-    if (arr.size() > 0)
-        std::cout << '\n';
+void printValueAndIndex(int number, int index)
+{
+    if (index < 0)
+    {  
+        std::cout << "The number " << number << " was not found\n";
+    }
+    else
+    {
+        std::cout << "The number " << number << " has index " << index << '\n';
+    }
 }
 
 int main()
-{
-    std::vector arr{ 4, 6, 7, 3, 8, 2, 1, 9 };
+{   
 
-    printArray(arr);
+    int number { chooseNumber() };
 
+    std::vector<int> arr { 4, 6, 7, 3, 8, 2, 1, 9 };
+    print(arr);
+    
+    printValueAndIndex(number, findValueInArray(arr, number));
     return 0;
 }

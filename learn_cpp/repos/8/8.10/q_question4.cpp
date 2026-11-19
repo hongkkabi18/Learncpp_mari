@@ -11,10 +11,7 @@ Use a for-loop and a single if-else chain (meaning you can use as many else-if a
 
 The output of fizzbuzz(15) should match the following:*/
 
-
-
 #include <iostream>
-
 
 void fizzbuzz(int xx)
 {
@@ -30,8 +27,6 @@ void fizzbuzz(int xx)
             std::cout << ii << '\n';
     }
 }
-
-
 
 int main()
 {
