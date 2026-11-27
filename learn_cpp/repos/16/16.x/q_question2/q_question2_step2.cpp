@@ -18,11 +18,11 @@ namespace Items
     {
         switch (type)
         {
-            case health_potion: return "health potion";
-            case torch:         return "torch";
-            case arrow:         return "arrow";
-            case max_items:     return "max items";
-            default:            return "???";
+        case health_potion: return "health potion";
+        case torch:         return "torch";
+        case arrow:         return "arrow";
+        case max_items:     return "max items";
+        default:            return "???";
         }
     }
 }
