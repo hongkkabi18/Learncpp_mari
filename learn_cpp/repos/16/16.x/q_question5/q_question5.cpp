@@ -1,5 +1,5 @@
 /*
-    Sadly this is wrong code. Because can't update the input routine to reject letters that already been guessed. So i go to s_solution5.cpp !!
+    Sadly this is wrong code. Because can't update the input routine to reject letters that already been guessed.
 */
 #include <iostream>
 #include <vector>

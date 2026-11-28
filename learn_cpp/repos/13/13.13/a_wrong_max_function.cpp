@@ -29,3 +29,15 @@ int main()
 
     return 0;
 }
+
+/*
+    Problems
+
+    -First, unlike functions, type definition can't be overloaded.
+    
+    -Second, although functions can be overloaded, our max(Pair) function only differ by return type, and overloaded functions
+     can't be differentiated solely by return type.
+
+    -Third, there is a lot of redundancy here. Each Pair struct is identical (except for the data type) and same with our max(pair) function (except for the return type).
+    
+*/
