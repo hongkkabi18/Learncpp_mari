@@ -20,9 +20,11 @@ int main()
     On line 11, we have our call to function print(), which uses int value 5 as the non-type template argument.
 */
 
-// Instantiated function look like this:
+/* Instantiated function look like this:
+
 template<>
 void print<5>()
 {
     std::cout << 5 << '\n';
 }
+*/

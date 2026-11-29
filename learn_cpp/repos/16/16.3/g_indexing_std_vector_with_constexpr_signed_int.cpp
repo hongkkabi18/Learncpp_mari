@@ -1,3 +1,8 @@
+/*
+    When indexing a std::vector with constexpr (signed) int, we can let the compiler
+    implicitly convert this to a std::size_t with out it being a narrowing conversion.
+*/
+
 #include <iostream>
 #include <vector>
 
