@@ -1,3 +1,7 @@
+/*
+    also sometimes called the arrow operator
+*/
+
 #include <iostream>
 
 struct Employee
