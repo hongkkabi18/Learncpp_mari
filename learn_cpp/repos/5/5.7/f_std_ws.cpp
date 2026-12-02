@@ -1,3 +1,8 @@
+/*
+    std::ws input manipulator tells std::cin to ignore any leading whitespace before extraction.
+    Leading whitespace is any witespace character (spaces, tabs, newlines) that occur at the start of the string.
+*/
+
 #include <iostream>
 #include <string>
 

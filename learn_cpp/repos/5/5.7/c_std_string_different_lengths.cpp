@@ -14,3 +14,8 @@ int main()
 
     return 0;
 }
+
+/*
+    std::string doesn't have enough memory to strong string, it will request additional memroy (at runtime) using a form
+    of memory allocation known as dynamic memory allocation.
+*/

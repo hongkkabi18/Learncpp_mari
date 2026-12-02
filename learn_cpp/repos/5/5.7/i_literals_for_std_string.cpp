@@ -11,3 +11,7 @@ int main()
 
     return 0;
 }
+
+/*
+    The "s" suffix lives in the namespace std::literals::string_literals.
+*/

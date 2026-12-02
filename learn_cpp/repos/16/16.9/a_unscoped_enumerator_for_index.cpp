@@ -1,3 +1,8 @@
+/*
+    Since unscoped enumerations will implicitly convert to a std::size_t, this means we can use unscoped enumerations
+    as array indices to help document the meaning of the index
+*/
+
 #include <vector>
 
 namespace Students
