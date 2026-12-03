@@ -1,5 +1,14 @@
+/*
+    In cases where the value of our enumerators start at 0 and proceed sequentially 
+    (which is true for most enumerations), we can use an array to hold the name of each enumerator.
+
+    This allows us to do two things:
+
+    1. Index the array using the enumerator's value to get the name of that enumerator.
+    2. Use a loop to iterate through all of the names, and be able to correlate a name back to the enumerator based on index.
+*/
+
 #include <array>
-#include <ios>
 #include <iostream>
 #include <string>
 #include <string_view>
@@ -58,8 +67,8 @@ std::istream& operator>>(std::istream& in, Color::Type& color)
     // so we will set input stream to fail state
     in.setstate(std::ios_base::failbit);
     
-    // On an extraction failure, operator>> zero-initializes funcdamental types
-    // Uncomment the following line to make this operator do the same thing.........
+    // On an extraction failure, operator>> zero-initializes fundamental types
+    // Uncomment the following line to make this operator do the same thing
     color = {};
     return in;
 }

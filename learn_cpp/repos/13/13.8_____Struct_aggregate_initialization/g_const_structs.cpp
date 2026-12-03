@@ -1,3 +1,7 @@
+/*
+    Variables of a struct type can be const (or constexpr), and just like all const variables, they must be initialized
+*/
+
 struct Rectangle
 {
     double length {};

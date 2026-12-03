@@ -21,7 +21,7 @@ int main()
 }
 
 /*
-    Each of these initialization forms does a *memberwise initialization*,
+    Each of these initialization forms does a memberwise initialization,
     which means each member in the struct is initialized in the order of declaration
 
     Thus, Employee joe { 2, 28, 45000.0 };

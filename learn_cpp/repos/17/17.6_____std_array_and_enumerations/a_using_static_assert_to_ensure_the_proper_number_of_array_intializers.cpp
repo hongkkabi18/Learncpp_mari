@@ -1,3 +1,6 @@
+/*
+    Whenever the number of initializers in a constexpr std::array can be reasonably sanity checked, you can do so using a static assert:
+*/
 #include <array>
 #include <iostream>
 
@@ -22,3 +25,10 @@ int main()
 
     return 0;
 }
+
+/*
+    That way, if you add a new enumerator later but forget to add a corresponding initializer to testScores,
+    the program will fail to compile.
+
+    You can also use a static assert to ensure two different constexpr std::array have the same length.
+*/

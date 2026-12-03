@@ -1,3 +1,9 @@
+/*
+    Occasionally we run across situations where it would be useful to iterate through the enumerators of an enumeration.
+    While we can do this using a for-loop with an integer index, this is likely to require a lot of static casting of the
+    integer index to our enumeration type.
+*/
+
 #include <array>
 #include <iostream>
 #include <string_view>
