@@ -1,3 +1,8 @@
+/*
+    Loop, a break statement can be used to end the loop early.
+    Execution continue with the next statement after the end of the loop.
+*/
+
 #include <iostream>
 
 int main()
