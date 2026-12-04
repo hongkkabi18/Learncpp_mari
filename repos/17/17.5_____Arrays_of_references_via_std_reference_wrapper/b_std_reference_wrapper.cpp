@@ -1,5 +1,5 @@
 /*
-    std::reference_wrapper is a a standard library class template
+    std::reference_wrapper is a standard library class template
     that lives in the <functional> header.
     It takes a type template argument T, and then behaves like a
     modifiable lvalue reference to T.
