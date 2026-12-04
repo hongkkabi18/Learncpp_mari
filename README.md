@@ -1,1 +1,1 @@
-Join LearnCpp.com ^___^.
+Join LearnCpp.com ^___^
