@@ -25,7 +25,7 @@ void printElementsZero(int arr[1000]) // doesn't make a copy
 int main()
 {
 	int x[7] { 5 };	     // define an array with 7 elements
-	printElementZero(x); // somehow works
+	printElementsZero(x); // somehow works
 	
 	return 0;
 }
