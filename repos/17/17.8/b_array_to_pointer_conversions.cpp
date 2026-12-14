@@ -1,6 +1,6 @@
 /*
     In most cases, when a C-style array is used in an expression,
-    the array will be implicitly conveted into a pointer to the element type,
+    the array will be implicitly converted into a pointer to the element type,
     initialized with the address of the first element(with index 0).
     Colloquially, this is called array decay (or just decay for short).
 */
