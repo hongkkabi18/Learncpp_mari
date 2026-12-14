@@ -22,4 +22,4 @@ int main()
 /*
     CTAD doesn't (currently) work with function parameters, so we cannot just specify std::array here and
     let the compiler deduce the template arguments.
-/
+*/
