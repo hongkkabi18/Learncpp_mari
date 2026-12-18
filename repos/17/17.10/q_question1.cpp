@@ -1,20 +1,35 @@
-#include <iostream>
-#include <iterator>
+/*
+  I was fully wrong.. using emacs, vim.. too much time to 
+  use sort of stuff finally I lost my focus(mind)..!
+  
+  emacs, vim whatever I will use clangd, and file system..
+  so I will use vscode~_~...... LET'S GOOOOOoooooo!!
+*/
 
-void printChars(char arr[])
+
+#include <iostream>
+
+void printCString(const char str[])
 {
-  for (std::size_t index { 0 }; arr[index] != std::size(arr); ++index)
+  while (*str != '\0')
+  { 
+    ++str;
+  }
+
+  --str;
+  
+  while (*str != str[0])
   {
-    std::cout << arr[index];
-    std::cout << '\n';
+    std::cout << *str;
+    --str;
   }
 }
 
 int main()
 {
-  char arr[20] { "Hello, world!" };
-	
-  printChars(arr);
-  
-  return 0; 
+  printCString("Hello world!");
+
+  std::cout << '\n';
+
+  return 0;
 }

@@ -6,9 +6,10 @@
 #unignore all dirs
 !*/
 
-#personal
+#personal ignore
 .vscode/
 .DS_Store
 *.exe
 *.out
 *.dSYM
+*.cpp~

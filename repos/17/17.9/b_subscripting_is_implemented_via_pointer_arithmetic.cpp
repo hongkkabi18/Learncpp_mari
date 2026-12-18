@@ -2,8 +2,16 @@
 
 int main()
 {
-    const char arr[] { "this" };
+    const int arr[] { 9, 7, 5, 3, 1 };
     
+    const int* ptr { arr }; // a normal pointer holding the address of element 0
 
-    std:: cout << arr;
+    std:: cout << ptr[2]; // subscript ptr to get element 2, prints 5
+
+    return 0;
 } 
+
+/*
+    ptr[n] is concise syntax equivalent to the more verbose expression
+    *( (ptr + (n)) )
+*/
