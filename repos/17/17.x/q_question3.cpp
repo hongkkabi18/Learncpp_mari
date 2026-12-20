@@ -1,5 +1,10 @@
 #include <iostream>
 #include <array>
+#include <algorithm> // for std::shuffle
+#include "random.h"  // for Random::mt
+#include <cassert>
+#include <vector>
+
 struct Card
 {
     // nested types (member types)
@@ -31,65 +36,75 @@ struct Card
 
         suit_max_number,
     };
-    
-    // Your other stuff here
 
-    char charRank(Rank& rank)
-    {
-        switch(rank)
-        {
-        case rank_ace:      return 'A';
-        case rank_2:        return '2';
-        case rank_3:        return '3';
-        case rank_4:        return '4';
-        case rank_5:        return '5';
-        case rank_6:        return '6';
-        case rank_7:        return '7';
-        case rank_8:        return '8';
-        case rank_9:        return '9';
-        case rank_10:       return 'T';
-        case rank_jack:     return 'J';
-        case rank_queen:    return 'Q';
-        case rank_king:     return 'K';
-        }   
-    }
-
-    char charSuit(Suit& suit)
-    {   
-        switch(suit)
-        {
-            case suit_club:     return 'C';
-            case suit_diamond:  return 'D';
-            case suit_heart:    return 'H';
-            case suit_spade:    return 'S';
-        }
-    }
+    static constexpr std::array<Rank, 13> allRanks {rank_ace, rank_2, rank_3, rank_4, rank_5, rank_6, rank_7, rank_8, rank_9, rank_10, rank_jack, rank_queen, rank_king};
+    static constexpr std::array allSuits {suit_club, suit_diamond, suit_heart, suit_spade};
 
     Rank rank{};
     Suit suit{};
 
-    static constexpr std::array<Rank, 13> allRanks {rank_ace, rank_2, rank_3, rank_4, rank_5, rank_6, rank_7, rank_8, rank_9, rank_10, rank_jack, rank_queen, rank_king};
-    static constexpr std::array<Suit, 5> allSuits {suit_club, suit_diamond, suit_heart, suit_spade};
-
     friend std::ostream& operator<<(std::ostream& out, const Card &card)
     {
-        out << // print your card rank and suit here
+        static constexpr std::array<char, 13> ranks { 'A', '2', '3', '4', '5', '6', '7', '8', '9', 'T', 'J', 'Q', 'K' };
+        static constexpr std::array<char, 4> suits { 'C', 'D', 'H', 'S' };
+
+        out << ranks[card.rank] << suits[card.suit];
         return out;
+    }
+
+    int value() const
+    {
+        static constexpr std::array rankValues { 11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10 };
+        return rankValues[rank];
     }
 };
 
+class Deck
+{
+private:
+    std::array<Card, 52> m_cards {};
+    std::size_t m_nextCardIndex { 0 };
+
+public:
+    Deck()
+    {
+        std::size_t index { 0 };
+        for (auto suit : Card::allSuits)
+            for (auto rank : Card::allRanks)
+            { 
+                m_cards[index++] = Card { rank, suit };        
+            }        
+    }
+    
+    Card dealCard()
+    {   
+        static std::vector<Card> dealCardNumber;
+        static std::size_t shuffle_point = 0;
+        for (auto& e: dealCardNumber)
+        {
+            if(e.rank != m_cards[shuffle_point].rank && e.suit != m_cards[shuffle_point].suit)
+            {
+                e = (m_cards[shuffle_point]);
+                break;
+            }
+        }
+
+        return m_cards[shuffle_point++];
+    }
+    
+    void cardShuffle()
+    {
+    std::shuffle(Deck::m_cards.begin(), Deck::m_cards.end(), Random::mt);
+    }
+};
 
 int main()
-{
-    // Print one card
-    Card card { Card::rank_5, Card::suit_heart };
-    std::cout << card << '\n';
+{   
+    Deck deck{};
+    std::cout << deck.dealCard() << ' ' << deck.dealCard() << ' ' << deck.dealCard() << '\n';
 
-    // Print all cards
-    for (auto suit : Card::allSuits)
-        for (auto rank : Card::allRanks)
-            std::cout << Card { rank, suit } << ' ';
-    std::cout << '\n';
+    deck.cardShuffle();
+    std::cout << deck.dealCard() << ' ' << deck.dealCard() << ' ' << deck.dealCard() << '\n';
 
     return 0;
 }

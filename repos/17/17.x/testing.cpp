@@ -1,29 +1,20 @@
 #include <iostream>
-#include <vector>
 
-namespace Potion
+struct Player
 {
-    enum Type
-    {
-        healing,
-        mana,
-        speed,
-        invisibility,
-    };
+    int score;
 };
 
-int charNumToInt(char c)
-{    
-    return c - '0';
-}
-
 int main()
-{   
+{
+    Player a {};
+    Player b {};
+    
+    a.score = 1;
+    b.score = 2;
 
-    std::vector<Potion::Type> m_inventory {};
-    char input { '2' };
-    std::cout << typeid(input).name();
-
+    std::cout << "a: " << a.score << '\n';
+    std::cout << "b: " << b.score << '\n';
 
     return 0;
 }

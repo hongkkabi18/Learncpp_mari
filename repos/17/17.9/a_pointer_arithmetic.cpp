@@ -1,5 +1,5 @@
 /*
-  Pointer arithmetic is a feature that allows us to apply us to apply
+  Pointer arithmetic is a feature that allows us to apply
   certain integer arithmetic operators (addition, substraction, increment,
   or increment, or decrement) to a pointer to produce a new memory address.
 */
@@ -17,5 +17,6 @@ int main()
 }
 
 /*
-  Pointer arithmetic returns the address of the next/previous object(based on the type being pointed to), not the next/previous address.
+  Pointer arithmetic returns the address of the next/previous object
+  (based on the type being pointed to), not the next/previous address.
 */
