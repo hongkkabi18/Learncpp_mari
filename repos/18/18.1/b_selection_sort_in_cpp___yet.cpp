@@ -12,6 +12,6 @@ int main()
     for (int startIndex { 0 }; startIndex < length - 1; ++startIndex)
     {
         // smallestIndex is the index of the smallest element we've encountered this iteration
-        // S........ so boring
+        // Start by assuming the smallest element is the first element of this iteration
     }
 }
