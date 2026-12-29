@@ -7,7 +7,7 @@
 
 int main()
 {
-  int* ptr { new int }; // dynamically allocate an integer
+  int *ptr { new int }; // dynamically allocate an integer
   *ptr = 7; // put a value in that memory location
 
   delete ptr; // return the memory to the operating system. ptr is now a danling pointer.
