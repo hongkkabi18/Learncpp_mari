@@ -62,10 +62,10 @@ void passByValue(Auto_ptr1<Resource> res)
 
 // int main()
 // {
-// Auto_ptr1<Resource> res1{ new Resource {} };
-// passByValue(res1);
+//   Auto_ptr1<Resource> res1{ new Resource {} };
+//   passByValue(res1);
 //
-// return 0;
+//   return 0;
 // }
 /* ------------------------------------------*/
 

@@ -73,4 +73,4 @@ int main()
   return 0;
 }
 
-/* reminder : Deleting a `nullptr` is okay, as it does nothing.
+/* reminder : Deleting a `nullptr` is okay, as it does nothing. */
