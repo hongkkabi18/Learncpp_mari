@@ -33,7 +33,7 @@
   |--------------------------------------------------|
 
 
-                            both the move constructor and move assignemnt functions set a.m_ptr to nullptr.
+  both the move constructor and move assignemnt functions set a.m_ptr to nullptr.
 
   This may seem extraneous -- after all if `a` is a temporary r-value, why bother doing "cleanup" if parameter `a` is going to be destroyed anyway?
 
